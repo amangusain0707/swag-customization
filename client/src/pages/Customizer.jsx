@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { useSnapshot } from "valtio";
+
 import { download } from "../assets";
 import {
   AIPicker,
@@ -9,6 +10,7 @@ import {
   FilePicker,
   Tab,
 } from "../components";
+
 import { DecalTypes, EditorTabs, FilterTabs } from "../config/constants";
 import { downloadCanvasToImage, reader } from "../config/helpers";
 import { fadeAnimation, slideAnimation } from "../config/motion";
@@ -16,19 +18,27 @@ import state from "../store";
 
 const Customizer = () => {
   const snap = useSnapshot(state);
+
   const [file, setFile] = useState("");
   const [prompt, setPrompt] = useState("");
   const [generatingImg, setGeneratingImg] = useState(false);
   const [activeEditorTab, setActiveEditorTab] = useState("");
-  const [activeFilterTab, setActiveFilterTab] = useState("");
+  const [activeFilterTab, setActiveFilterTab] = useState({});
 
-  //  content of tab depeding on tab active
   const generateTabContent = () => {
     switch (activeEditorTab) {
       case "colorpicker":
         return <ColorPicker />;
+
       case "filepicker":
-        return <FilePicker file={file} setFile={setFile} readFile={readFile} />;
+        return (
+          <FilePicker
+            file={file}
+            setFile={setFile}
+            readFile={readFile}
+          />
+        );
+
       case "aipicker":
         return (
           <AIPicker
@@ -46,35 +56,47 @@ const Customizer = () => {
 
   const handleSubmit = async (type) => {
     if (!prompt) return alert("Please Enter a Prompt");
+
     try {
       setGeneratingImg(true);
-      const response = await fetch("http://localhost:8080/api/v1/dalle", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          prompt,
-        }),
-      });
-     const data = await response.json();
 
-if (!response.ok) {
-  alert(data.message);
-  return;
-}
+      const response = await fetch(
+        "http://localhost:8080/api/v1/dalle",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            prompt,
+          }),
+        }
+      );
 
-handleDecals(type, `data:image/png;base64,${data.photo}`);
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message);
+        return;
+      }
+
+      handleDecals(
+        type,
+        `data:image/png;base64,${data.photo}`
+      );
     } catch (error) {
-      alert(error);
+      alert(error.message);
     } finally {
       setGeneratingImg(false);
       setActiveEditorTab("");
     }
   };
+
   const handleDecals = (type, result) => {
     const decalType = DecalTypes[type];
+
     state[decalType.stateProperty] = result;
+
     if (!activeFilterTab[decalType.filterTab]) {
       handleActiveFilterTab(decalType.filterTab);
     }
@@ -85,6 +107,7 @@ handleDecals(type, `data:image/png;base64,${data.photo}`);
       case "logoShirt":
         state.isLogoTexture = !activeFilterTab[tabName];
         break;
+
       case "stylishShirt":
         state.isFullTexture = !activeFilterTab[tabName];
         break;
@@ -94,20 +117,20 @@ handleDecals(type, `data:image/png;base64,${data.photo}`);
         state.isLogoTexture = true;
         break;
     }
-    // update activeFilterTab
-    setActiveFilterTab((prevstate) => {
-      return {
-        ...prevstate,
-        [tabName]: !prevstate[tabName],
-      };
-    });
+
+    setActiveFilterTab((prevState) => ({
+      ...prevState,
+      [tabName]: !prevState[tabName],
+    }));
   };
+
   const readFile = (type) => {
     reader(file).then((result) => {
       handleDecals(type, result);
       setActiveEditorTab("");
     });
   };
+
   return (
     <AnimatePresence>
       {!snap.intro && (
@@ -123,15 +146,14 @@ handleDecals(type, `data:image/png;base64,${data.photo}`);
                   <Tab
                     key={tab.name}
                     tab={tab}
-                    handleClick={() => {
-                      if (activeEditorTab === tab.name) {
-                        setActiveEditorTab("");
-                      } else {
-                        setActiveEditorTab(tab.name);
-                      }
-                    }}
+                    handleClick={() =>
+                      activeEditorTab === tab.name
+                        ? setActiveEditorTab("")
+                        : setActiveEditorTab(tab.name)
+                    }
                   />
                 ))}
+
                 {generateTabContent()}
               </div>
             </div>
@@ -159,10 +181,16 @@ handleDecals(type, `data:image/png;base64,${data.photo}`);
                 tab={tab}
                 isFilterTab
                 isActiveTab={activeFilterTab[tab.name]}
-                handleClick={() => handleActiveFilterTab(tab.name)}
+                handleClick={() =>
+                  handleActiveFilterTab(tab.name)
+                }
               />
             ))}
-            <button className="download-btn" onClick={downloadCanvasToImage}>
+
+            <button
+              className="download-btn"
+              onClick={downloadCanvasToImage}
+            >
               <img
                 src={download}
                 alt="download_image"

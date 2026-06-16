@@ -12,7 +12,9 @@ router.post("/", async (req, res) => {
   try {
     const { prompt } = req.body;
 
-    const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`;
+    const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(
+      prompt
+    )}`;
 
     const response = await fetch(imageUrl);
 
