@@ -1,88 +1,99 @@
 # 3D Swag Customization App
 
-An interactive 3D T-shirt customizer built with React and Three.js, 
-featuring AI-powered design generation via DALL-E API.
+An interactive AI-powered 3D apparel customization platform built with React.js, Three.js, and Tailwind CSS. Users can customize t-shirts in real time by changing colors, uploading logos, and generating AI-powered designs through text prompts.
 
-## Live Demo
-[streetstitch.netlify.app]
+## 🚀 Live Demo
 
-## Features
-- 3D T-shirt model rendered in real time using React Three Fiber and GLTF
-- Smooth color transitions with damped easing via Drei
-- Logo and full-texture decal placement on the 3D model
-- Mouse-driven shirt rotation through a custom CameraRig
-- AI design generation from text prompts using DALL-E API
-- Custom image file upload and apply as logo or full texture
-- Download final design as canvas image
-- Responsive camera positioning for mobile and desktop
-- Global state management with Valtio proxy store
-- Smooth UI animations with Framer Motion
+Frontend: https://tshirtcustomise.netlify.app
 
-## Tech Stack
-- **Frontend:** React, Vite, Tailwind CSS, Framer Motion
-- **3D Rendering:** Three.js, React Three Fiber, Drei
-- **AI:** DALL-E API (OpenAI)
-- **State Management:** Valtio
-- **Backend:** Node.js, Express (API proxy for DALL-E)
+## ✨ Features
 
-## Getting Started
+* Interactive 3D T-shirt visualization
+* Real-time color customization
+* AI-generated logo and texture creation from text prompts
+* Custom image/logo upload support
+* Full texture and logo placement modes
+* Responsive user interface
+* Download customized designs
+* Cloud deployment with Netlify and Render
 
-### Prerequisites
-- Node.js v18+
-- OpenAI API key
+## 🛠️ Tech Stack
 
-### Installation
+### Frontend
+
+* React.js
+* Vite
+* Tailwind CSS
+* Three.js
+* React Three Fiber
+* Framer Motion
+* Valtio
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Deployment
+
+* Netlify (Frontend)
+* Render (Backend)
+
+## 📂 Project Structure
 
 ```bash
-# Clone the repo
-git clone https://github.com/amangusain0707/swag-customization.git
-cd swag-customization
-
-# Install client dependencies
-cd client
-npm install
-
-# Install server dependencies
-cd ../server
-npm install
+swag-customization/
+├── client/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── routes/
+│   ├── index.js
+│   └── package.json
+│
+└── README.md
 ```
 
-### Environment Setup
-Create a `.env` file in the `/server` folder:
+## ⚙️ Installation
 
-### Run the App
+### Clone Repository
 
 ```bash
-# Start backend (from /server)
-npm start
+git clone https://github.com/amangusain0707/swag-customization.git
+cd swag-customization
+```
 
-# Start frontend (from /client)
+### Frontend Setup
+
+```bash
+cd client
+npm install
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173`  
-Backend runs on `http://localhost:8080`
+### Backend Setup
 
-## Project Structure
+```bash
+cd server
+npm install
+npm start
+```
 
-swag-customization/
+## 🎯 How It Works
 
-├── client/         # React frontend
-
-│   ├── src/
-
-│   │   ├── canvas/     # Three.js 3D components
-
-│   │   ├── components/ # UI components
-
-│   │   ├── config/     # State, motion config
-
-│   │   └── pages/      # Home, Customizer
-
-└── server/         # Node.js + Express backend
+1. Select a shirt color.
+2. Upload your own logo or image.
+3. Enter a prompt to generate AI artwork.
+4. Apply the generated design as a logo or full texture.
+5. Download the customized apparel design.
 
 
-## Author
-**Aman Gusain**  
-[LinkedIn](https://www.linkedin.com/in/aman-gusain-298310258) • 
-[GitHub](https://github.com/amangusain0707)
+## 👨‍💻 Author
+
+Aman Gusain
+
+GitHub: https://github.com/amangusain0707
+
+LinkedIn: https://www.linkedin.com/in/aman-gusain-298310258/
