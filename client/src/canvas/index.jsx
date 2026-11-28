@@ -1,8 +1,10 @@
+
+import { Center, Environment } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Environment, Center } from "@react-three/drei";
-import Shirt from "./Shirt";
+
 import Backdrop from "./Backdrop";
 import CameraRig from "./CameraRig";
+import Shirt from "./Shirt";
 
 const CanvasModel = () => {
   return (
@@ -13,10 +15,14 @@ const CanvasModel = () => {
       gl={{ preserveDrawingBuffer: true }}
     >
       <ambientLight intensity={0.5} />
+
       <Environment preset="city" />
 
+      {/* Background shadow remains outside the rotating group */}
+      <Backdrop />
+
+      {/* Only the shirt rotates with the mouse */}
       <CameraRig>
-        <Backdrop />
         <Center>
           <Shirt />
         </Center>
